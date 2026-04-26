@@ -74,7 +74,7 @@ El diseño emula la estética de un antiguo códice manuscrito: pergaminos, tint
 
 ## Características técnicas
 
-- **Archivo único** — Todo en un solo `index.html`, sin dependencias de build
+- **Sin dependencias de build** — HTML, CSS y JS puros, sin frameworks ni bundlers
 - **Sin assets externos** — Todos los iconos e ilustraciones son SVG inline
 - **Textura de pergamino** — Generada con SVG `feTurbulence` como overlay CSS
 - **Animaciones CSS puras** — Float, shimmer, glow, scroll reveal
@@ -83,6 +83,7 @@ El diseño emula la estética de un antiguo códice manuscrito: pergaminos, tint
 - **Responsive** — 3 breakpoints: `1024px`, `768px`, `480px`
 - **Accesible** — `prefers-reduced-motion`, semántica HTML, `aria-labels`
 - **Navegación móvil** — Menú fullscreen con backdrop blur
+- **Active nav highlighting** — La sección visible resalta su enlace en la navegación
 
 ---
 
@@ -90,7 +91,11 @@ El diseño emula la estética de un antiguo códice manuscrito: pergaminos, tint
 
 ```
 codex-arcana/
-├── index.html          # Landing page completa (HTML + CSS + JS)
+├── index.html          # Estructura HTML completa
+├── css/
+│   └── styles.css      # ~1,750 líneas — Design tokens, componentes, animaciones
+├── js/
+│   └── main.js         # ~100 líneas — Nav, scroll reveal, parallax, smooth scroll
 └── README.md           # Documentación del proyecto
 ```
 
