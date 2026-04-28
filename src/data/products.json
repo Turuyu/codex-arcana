@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dados-obsidiana",
+    "category": "Dados",
+    "title": "Set de Dados Metálicos — Obsidiana",
+    "price": "€34.99",
+    "icon": "d20"
+  },
+  {
+    "id": "gloomhaven",
+    "category": "Juegos de Mesa",
+    "title": "Gloomhaven: Edición Definitiva",
+    "price": "€149.99",
+    "icon": "book"
+  },
+  {
+    "id": "booster-arcana",
+    "category": "TCG",
+    "title": "Booster Box — Colección Arcana",
+    "price": "€89.99",
+    "icon": "cards"
+  },
+  {
+    "id": "brujula-codice",
+    "category": "Accesorios",
+    "title": "Brújula de Navegante — Edición Códice",
+    "price": "€24.99",
+    "icon": "compass"
+  }
+]

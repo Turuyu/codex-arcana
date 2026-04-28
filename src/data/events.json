@@ -1,0 +1,38 @@
+[
+  {
+    "id": "campaign-sombra-codice",
+    "date": "15",
+    "month": "May",
+    "title": "Campaña: La Sombra del Códice",
+    "description": "D&D 5e — Nivel 1-4 · Master: Elena Voss",
+    "time": "18:00 — 22:00",
+    "spots": "3 plazas libres"
+  },
+  {
+    "id": "torneo-tcg-liga-arcana",
+    "date": "18",
+    "month": "May",
+    "title": "Torneo TCG: Liga Arcana",
+    "description": "Magic: The Gathering · Formato Commander",
+    "time": "16:00 — 21:00",
+    "spots": "8 plazas libres"
+  },
+  {
+    "id": "noche-mesa-catan",
+    "date": "22",
+    "month": "May",
+    "title": "Noche de Mesa: Catán & Más",
+    "description": "Juegos de mesa europeos · Abierto a todos los niveles",
+    "time": "19:00 — 23:00",
+    "spots": "Entrada libre"
+  },
+  {
+    "id": "taller-primer-personaje",
+    "date": "25",
+    "month": "May",
+    "title": "Taller: Crea tu Primer Personaje",
+    "description": "Introducción al rol · Ideal para principiantes",
+    "time": "17:00 — 20:00",
+    "spots": "6 plazas libres"
+  }
+]

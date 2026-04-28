@@ -1,0 +1,77 @@
+---
+// Location Section
+---
+
+<section class="section page-ruling" id="ubicacion">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="heading-lg">Encuentra el Códice</h2>
+      <div class="divider">
+        <span class="divider__line"></span>
+        <svg class="divider__icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 2 L12 8 L18 10 L12 12 L10 18 L8 12 L2 10 L8 8Z"/>
+        </svg>
+        <span class="divider__line"></span>
+      </div>
+    </div>
+
+    <div class="location-layout">
+      <div class="location__map reveal reveal--left">
+        <div class="location__map-placeholder">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M32 4 C22 4, 14 12, 14 22 C14 36, 32 56, 32 56 C32 56, 50 36, 50 22 C50 12, 42 4, 32 4Z"/>
+            <circle cx="32" cy="22" r="8"/>
+            <circle cx="32" cy="22" r="4" fill="currentColor" opacity="0.2"/>
+          </svg>
+          <p class="text-caption">Mapa interactivo — Insertar iframe de Google Maps</p>
+          <p class="text-caption" style="font-size: 0.75rem;">Reemplazar con: &lt;iframe src="https://maps.google.com/..."&gt;</p>
+        </div>
+      </div>
+
+      <div class="location__info reveal reveal--right">
+        <div class="location__detail">
+          <svg class="location__detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div class="location__detail-text">
+            <h4>Dirección</h4>
+            <p>Calle del Pergamino, 42<br>28001 Madrid, España</p>
+          </div>
+        </div>
+
+        <div class="location__detail">
+          <svg class="location__detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+          <div class="location__detail-text">
+            <h4>Horario</h4>
+            <p>
+              Lunes a Viernes: 16:00 — 23:00<br>
+              Sábados: 11:00 — 00:00<br>
+              Domingos: 11:00 — 21:00
+            </p>
+          </div>
+        </div>
+
+        <div class="location__detail">
+          <svg class="location__detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <div class="location__detail-text">
+            <h4>Contacto</h4>
+            <p>
+              +34 912 345 678<br>
+              hola@codexarcana.es
+            </p>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com" target="_blank" class="btn btn--secondary" style="margin-top: var(--space-md);">
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
