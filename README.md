@@ -11,9 +11,9 @@ Landing page inmersiva para una ludoteca con estética de códice medieval, grab
 ## Vista previa
 
 ![Codex Arcana Preview](https://img.shields.io/badge/Estilo-Medieval--Codex-5a3e2b?style=for-the-badge)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Vanilla JS](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
 ---
 
@@ -74,11 +74,13 @@ El diseño emula la estética de un antiguo códice manuscrito: pergaminos, tint
 
 ## Características técnicas
 
-- **Sin dependencias de build** — HTML, CSS y JS puros, sin frameworks ni bundlers
+- **Astro** — SSG con islas de interactividad, HTML estático sin JS innecesario
+- **TypeScript** — Tipado en componentes y datos (JSON imports)
+- **Sin dependencias de build** — Solo Astro, sin frameworks UI adicionales
 - **Sin assets externos** — Todos los iconos e ilustraciones son SVG inline
 - **Textura de pergamino** — Generada con SVG `feTurbulence` como overlay CSS
 - **Animaciones CSS puras** — Float, shimmer, glow, scroll reveal
-- **IntersectionObserver** — Reveal on scroll con stagger delays
+- **IntersectionObserver** — Reveal on scroll con stagger delays (graceful degradation: sin JS el contenido es visible)
 - **Parallax sutil** — Elementos flotantes del hero responden al scroll
 - **Responsive** — 3 breakpoints: `1024px`, `768px`, `480px`
 - **Accesible** — `prefers-reduced-motion`, semántica HTML, `aria-labels`
@@ -91,27 +93,64 @@ El diseño emula la estética de un antiguo códice manuscrito: pergaminos, tint
 
 ```
 codex-arcana/
-├── index.html          # Estructura HTML completa
-├── css/
-│   └── styles.css      # ~1,750 líneas — Design tokens, componentes, animaciones
-├── js/
-│   └── main.js         # ~100 líneas — Nav, scroll reveal, parallax, smooth scroll
-└── README.md           # Documentación del proyecto
+├── astro.config.mjs      # Configuración de Astro
+├── package.json          # Dependencias y scripts
+├── tsconfig.json         # Configuración de TypeScript
+├── src/
+│   ├── components/       # Componentes Astro (.astro)
+│   │   ├── Events.astro
+│   │   ├── Experience.astro
+│   │   ├── Footer.astro
+│   │   ├── Gallery.astro
+│   │   ├── Hero.astro
+│   │   ├── Location.astro
+│   │   ├── NavToggle.astro
+│   │   ├── Navigation.astro
+│   │   ├── SectionDivider.astro
+│   │   ├── Services.astro
+│   │   └── Shop.astro
+│   ├── data/             # Datos JSON (productos, eventos)
+│   │   ├── events.json
+│   │   └── products.json
+│   ├── layouts/
+│   │   └── BaseLayout.astro  # Layout base con HTML shell + scripts
+│   ├── pages/
+│   │   └── index.astro       # Página principal
+│   └── styles/
+│       └── global.css        # ~1,750 líneas — Design tokens, componentes, animaciones
+├── public/               # Assets estáticos
+└── archive/              # Archivos previos a la migración (HTML/CSS/JS originales)
 ```
 
 ---
 
 ## Cómo usar
 
-### Local
+### Desarrollo local
 
 ```bash
 # Clonar el repositorio
 git clone https://github.com/Turuyu/codex-arcana.git
 cd codex-arcana
 
-# Abrir directamente en el navegador
-open index.html
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo con hot reload
+npm run dev
+```
+
+### Build para producción
+
+```bash
+npm run build
+# Output en dist/ — listo para deploy estático
+```
+
+### Preview del build
+
+```bash
+npm run preview
 ```
 
 ### GitHub Pages
@@ -124,15 +163,18 @@ El proyecto está listo para desplegarse en GitHub Pages:
 
 ---
 
-## Migración a React / Next.js + Tailwind
+## Migración a Astro
 
-Para llevar este diseño a un stack moderno:
+Este proyecto fue migrado de HTML/CSS/JS vanilla a Astro. Los archivos originales se conservan en `archive/` como referencia.
 
-1. **Extraer componentes:** `Nav`, `Hero`, `ServiceCard`, `GalleryItem`, `ProductCard`, `EventCard`, `LocationSection`, `Footer`
-2. **Tailwind config:** Mapear las CSS custom properties a `theme.extend.colors` y `theme.extend.fontFamily`
-3. **Imágenes:** Reemplazar los placeholders SVG por imágenes reales manteniendo los overlays y marcos ornamentales
-4. **Mapa:** Insertar iframe de Google Maps en `.location__map`
-5. **Datos:** Conectar eventos y productos a un CMS o API
+### Mejoras con la migración:
+
+1. **Componentización** — Cada sección es un componente `.astro` reutilizable
+2. **Datos separados** — Productos y eventos en JSON, renderizados con `.map()`
+3. **TypeScript** — Tipado en props de componentes y datos
+4. **HTML estático** — Sin JS innecesario, solo el necesario para interactividad
+5. **Graceful degradation** — El scroll reveal funciona con o sin JS (el contenido siempre es visible)
+6. **Build optimizado** — Astro genera HTML estático con CSS/JS mínimo
 
 ---
 
